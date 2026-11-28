@@ -74,6 +74,11 @@
   box-sizing: border-box;
 }
 
+/* Smoothly scroll to section anchors from nav/footer links (overridden by prefers-reduced-motion) */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -240,7 +245,9 @@ a {
   align-items: center;
   justify-content: space-between;
   padding-block: var(--header-padding-y);
-  gap: var(--header-gap);
+  /* Use column-gap only so closed .primary-nav (max-height: 0) does not add extra vertical gap */
+  column-gap: var(--header-gap);
+  row-gap: 0;
   transition: padding-block 0.2s ease;
 }
 
@@ -335,17 +342,35 @@ a {
   background: var(--wf-text);
 }
 
+/* Smoothly animate mobile nav drawer open/closed via max-height, opacity, and spacing */
 .primary-nav {
-  display: none;
-  width: 100%;
-  padding-top: var(--wf-space-sm);
-  border-top: 1px dashed var(--wf-border);
-}
-
-.primary-nav.is-open {
   display: flex;
   flex-direction: column;
   gap: var(--wf-space-sm);
+  width: 100%;
+  max-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 1px dashed transparent;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease,
+    margin-top 0.3s ease,
+    padding-top 0.3s ease,
+    border-color 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.primary-nav.is-open {
+  max-height: 20rem;
+  margin-top: var(--header-gap);
+  padding-top: var(--wf-space-sm);
+  border-top-color: var(--wf-border);
+  opacity: 1;
+  visibility: visible;
 }
 
 .nav-list {
@@ -357,10 +382,47 @@ a {
   gap: var(--header-nav-gap);
 }
 
+/* Slide nav items in from left to right when the drawer opens */
+.primary-nav .nav-list li {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.primary-nav.is-open .nav-list li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger each link's left-to-right entrance when opening */
+.primary-nav.is-open .nav-list li:nth-child(1) { transition-delay: 0.05s; }
+.primary-nav.is-open .nav-list li:nth-child(2) { transition-delay: 0.1s; }
+.primary-nav.is-open .nav-list li:nth-child(3) { transition-delay: 0.15s; }
+.primary-nav.is-open .nav-list li:nth-child(4) { transition-delay: 0.2s; }
+
 .nav-list a {
-  display: block;
+  position: relative;
+  display: inline-block;
   padding-block: 0.25rem;
   font-weight: 500;
+}
+
+/* Animated underline that smoothly shrinks out on inactive links and grows in on the active link */
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--wf-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.nav-list a.is-active::after {
+  transform: scaleX(1);
 }
 
 /* Sections */
@@ -790,12 +852,24 @@ a {
     flex-direction: row;
     align-items: center;
     gap: var(--wf-space-md);
+    max-height: none;
+    margin-top: 0;
     padding-top: 0;
     border-top: none;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
   }
 
   .nav-list {
     flex-direction: row;
+  }
+
+  /* Keep horizontal nav items visible when header is in normal or hover-expanded state */
+  .site-header:not(.is-compact) .primary-nav .nav-list li,
+  .site-header.is-expanded .primary-nav .nav-list li {
+    opacity: 1;
+    transform: none;
   }
 
   .btn-group {

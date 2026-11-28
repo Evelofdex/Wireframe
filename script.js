@@ -72,8 +72,70 @@ if (siteHeader) {
   siteHeader.addEventListener("focusin", expandHeaderTemporarily);
 }
 
-window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
-window.addEventListener("resize", requestHeaderUpdate, { passive: true });
+// Scroll-spy: underline the nav link matching the section currently in view
+const navLinks = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
+const navTargets = navLinks
+  .map((link) => {
+    const section = document.querySelector(link.getAttribute("href"));
+    return section ? { link, section } : null;
+  })
+  .filter(Boolean);
+
+let navClickLockTimer = null;
+let isNavClickLocked = false;
+
+function setActiveNavLink(activeLink) {
+  navLinks.forEach((link) => {
+    link.classList.toggle("is-active", link === activeLink);
+  });
+}
+
+function updateActiveNavLink() {
+  if (isNavClickLocked || !navTargets.length) return;
+
+  // Activate the last link if scrolled to the bottom of the page
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    setActiveNavLink(navTargets[navTargets.length - 1].link);
+    return;
+  }
+
+  const probeY = window.innerHeight * 0.35;
+  let currentActive = null;
+
+  for (const item of navTargets) {
+    const rect = item.section.getBoundingClientRect();
+    if (rect.top <= probeY) {
+      currentActive = item.link;
+    }
+  }
+
+  setActiveNavLink(currentActive);
+}
+
+// Immediately highlight clicked link and pause scroll-spy briefly during smooth scroll
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    setActiveNavLink(link);
+    isNavClickLocked = true;
+    window.clearTimeout(navClickLockTimer);
+    navClickLockTimer = window.setTimeout(() => {
+      isNavClickLocked = false;
+      updateActiveNavLink();
+    }, 650);
+  });
+});
+
+window.addEventListener("scroll", () => {
+  requestHeaderUpdate();
+  window.requestAnimationFrame(updateActiveNavLink);
+}, { passive: true });
+window.addEventListener("resize", () => {
+  requestHeaderUpdate();
+  window.requestAnimationFrame(updateActiveNavLink);
+}, { passive: true });
+
+// Set initial active underline on load
+updateActiveNavLink();
 
 // ###### OVERVIEW / SPLIT CONTENT ########
 // Auto-scroll #overviewCarousel horizontally to each media slide every 3 seconds
