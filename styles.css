@@ -1,0 +1,664 @@
+/* ==========================================================================
+   Mobile-First Wireframe Stylesheet
+   Base styles target mobile (< 768px).
+   Progressive enhancements at 768px (tablet) and 1024px (desktop).
+   ========================================================================== */
+
+:root {
+  /* Theme & Base Tokens */
+  --wf-bg: #ffffff;
+  --wf-surface: #f4f5f7;
+  --wf-surface-alt: #e9ecef;
+  --wf-border: #adb5bd;
+  --wf-border-strong: #495057;
+  --wf-text: #212529;
+  --wf-muted: #6c757d;
+  --wf-radius: 6px;
+  --wf-space-xs: 0.5rem;
+  --wf-space-sm: 1rem;
+  --wf-space-md: 1.5rem;
+  --wf-space-lg: 2.5rem;
+  --wf-space-xl: 5rem;
+
+  /* Global Layout Sizing */
+  --container-max-width: 1120px;
+  --container-padding-x: var(--wf-space-sm);
+  --section-padding-y: var(--wf-space-lg);
+
+  /* Header Sizing */
+  --header-padding-y: 0.85rem;
+  --header-gap: var(--wf-space-sm);
+  --header-nav-gap: 0.75rem;
+  --header-logo-size: 0.9rem;
+  --header-compact-padding-y: 0.25rem;
+
+  /* Hero Section Sizing */
+  --hero-min-height: 90vh;
+  --hero-padding-y: var(--wf-space-xl);
+  --hero-gap: var(--wf-space-md);
+  /* Kept constant across mobile, tablet, and desktop so hero h1 stays equally sized */
+  --hero-title-size: 2.85rem;
+  --hero-content-max-width: 720px;
+  --hero-media-max-width: 760px;
+  --hero-media-ratio: 4 / 3;
+  --hero-bg-inset: var(--wf-space-sm);
+
+  /* Features Section Sizing */
+  --features-padding-y: var(--section-padding-y);
+  --features-header-margin: var(--wf-space-md);
+  --features-grid-gap: var(--wf-space-sm);
+  --features-card-padding: var(--wf-space-md);
+  --features-icon-size: 44px;
+
+  /* Split Content Section Sizing */
+  --split-padding-y: var(--section-padding-y);
+  --split-gap: var(--wf-space-md);
+  --split-media-ratio: 16 / 9;
+
+  /* CTA Section Sizing */
+  --cta-padding-y: var(--section-padding-y);
+  --cta-box-padding: var(--wf-space-md);
+  --cta-form-max-width: 460px;
+  --cta-form-gap: var(--wf-space-xs);
+
+  /* Footer Sizing */
+  --footer-padding-top: var(--wf-space-lg);
+  --footer-padding-bottom: var(--wf-space-lg);
+  --footer-grid-gap: var(--wf-space-md);
+  --footer-bottom-padding-y: var(--wf-space-sm);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--wf-text);
+  background: var(--wf-bg);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-x);
+}
+
+/* Wireframe Tag & Placeholders */
+.wf-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--wf-muted);
+  border: 1px dashed var(--wf-border);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-bottom: var(--wf-space-xs);
+}
+
+.media-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--wf-border) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--wf-border) 50%, transparent calc(50% + 1px)),
+    var(--wf-surface);
+  border: 1.5px dashed var(--wf-border-strong);
+  border-radius: var(--wf-radius);
+  color: var(--wf-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  padding: var(--wf-space-sm);
+}
+
+.media-placeholder span {
+  background: var(--wf-bg);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--wf-border);
+  border-radius: 4px;
+}
+
+.ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.icon-placeholder {
+  width: var(--features-icon-size);
+  height: var(--features-icon-size);
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--wf-border-strong);
+  border-radius: var(--wf-radius);
+  background: var(--wf-bg);
+  font-size: 0.75rem;
+  color: var(--wf-muted);
+  margin-bottom: var(--wf-space-sm);
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-xs);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--wf-radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1.5px solid var(--wf-border-strong);
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--wf-text);
+  color: var(--wf-bg);
+}
+
+.btn-secondary {
+  background: var(--wf-bg);
+  color: var(--wf-text);
+}
+
+/* Breakpoint Indicator */
+.breakpoint-badge {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 100;
+  background: var(--wf-text);
+  color: var(--wf-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+}
+
+.bp-tablet,
+.bp-desktop {
+  display: none;
+}
+
+/* Header (Mobile Default) */
+.site-header {
+  border-bottom: 1.5px solid var(--wf-border);
+  background: var(--wf-bg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--header-padding-y);
+  gap: var(--header-gap);
+  transition: padding-block 0.2s ease;
+}
+
+/* Center navbar title: hidden when expanded, visible when shrinked */
+.nav-center-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.site-header.is-compact:not(.is-expanded) .nav-center-title {
+  opacity: 1;
+  visibility: visible;
+}
+
+.logo-box {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid var(--wf-border-strong);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: var(--header-logo-size);
+  transition: padding 0.2s ease, font-size 0.2s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Compact navbar when facing/viewing the features section (overridden while .is-expanded is active) */
+.site-header.is-compact:not(.is-expanded) .header-inner {
+  padding-block: var(--header-compact-padding-y);
+}
+
+/* Hide the logo completely when navbar is shrinked while keeping flex spacing for the right toggle */
+.site-header.is-compact:not(.is-expanded) .logo-box {
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Remove box around the three-line nav toggle when navbar is shrinked */
+.site-header.is-compact:not(.is-expanded) .menu-toggle {
+  border-color: transparent;
+  padding: 0.15rem 0;
+  gap: 3px;
+}
+
+.site-header.is-compact:not(.is-expanded) .menu-toggle span {
+  height: 1.5px;
+}
+
+.site-header.is-compact:not(.is-expanded) .nav-list a {
+  font-size: 0.82rem;
+  padding-block: 0.05rem;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 1.5px solid var(--wf-border-strong);
+  border-radius: var(--wf-radius);
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--wf-text);
+}
+
+.primary-nav {
+  display: none;
+  width: 100%;
+  padding-top: var(--wf-space-sm);
+  border-top: 1px dashed var(--wf-border);
+}
+
+.primary-nav.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-sm);
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--header-nav-gap);
+}
+
+.nav-list a {
+  display: block;
+  padding-block: 0.25rem;
+  font-weight: 500;
+}
+
+/* Sections */
+.section {
+  padding-block: var(--section-padding-y);
+  border-bottom: 1px solid var(--wf-surface-alt);
+}
+
+.section-header {
+  margin-bottom: var(--features-header-margin);
+}
+
+.section-header p,
+.lead {
+  color: var(--wf-muted);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: var(--hero-min-height);
+  display: flex;
+  align-items: center;
+  padding-block: var(--hero-padding-y);
+  overflow: hidden;
+}
+
+.hero-bg-placeholder {
+  position: absolute;
+  inset: var(--hero-bg-inset);
+  border: 1.5px dashed var(--wf-border-strong);
+  border-radius: var(--wf-radius);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--wf-surface-alt) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--wf-surface-alt) 50%, transparent calc(50% + 1px)),
+    var(--wf-surface);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-bg-placeholder span {
+  position: absolute;
+  bottom: var(--wf-space-xs);
+  right: var(--wf-space-xs);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--wf-muted);
+  background: var(--wf-bg);
+  padding: 0.2rem 0.5rem;
+  border: 1px dashed var(--wf-border);
+  border-radius: 4px;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--hero-gap);
+  align-items: center;
+  justify-items: center;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: var(--hero-content-max-width);
+}
+
+.hero-content h1 {
+  font-size: var(--hero-title-size);
+  line-height: 1.2;
+  margin-bottom: var(--wf-space-sm);
+}
+
+.hero .btn-group {
+  justify-content: center;
+}
+
+.hero .media-placeholder {
+  aspect-ratio: var(--hero-media-ratio);
+  max-width: var(--hero-media-max-width);
+}
+
+/* Features */
+.features {
+  background: var(--wf-surface);
+  padding-block: var(--features-padding-y);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--features-grid-gap);
+}
+
+.wf-card {
+  background: var(--wf-bg);
+  border: 1.5px solid var(--wf-border);
+  border-radius: var(--wf-radius);
+  padding: var(--features-card-padding);
+}
+
+.wf-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.wf-card p {
+  color: var(--wf-muted);
+  margin-bottom: 0;
+}
+
+/* Split Section */
+.split-section {
+  padding-block: var(--split-padding-y);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--split-gap);
+  align-items: center;
+}
+
+.split-section .media-placeholder {
+  aspect-ratio: var(--split-media-ratio);
+}
+
+.wf-list {
+  padding-left: 1.25rem;
+  margin-bottom: var(--wf-space-md);
+  color: var(--wf-muted);
+}
+
+.wf-list li+li {
+  margin-top: 0.35rem;
+}
+
+/* CTA Section */
+.cta-section {
+  padding-block: var(--cta-padding-y);
+}
+
+.cta-box {
+  background: var(--wf-surface);
+  border: 1.5px dashed var(--wf-border-strong);
+  border-radius: var(--wf-radius);
+  padding: var(--cta-box-padding);
+  text-align: center;
+}
+
+.cta-box p {
+  color: var(--wf-muted);
+}
+
+.cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cta-form-gap);
+  max-width: var(--cta-form-max-width);
+  margin-inline: auto;
+}
+
+.cta-form input {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--wf-border-strong);
+  border-radius: var(--wf-radius);
+  font-size: 1rem;
+  background: var(--wf-bg);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--wf-surface);
+  padding-top: var(--footer-padding-top);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--footer-grid-gap);
+  padding-bottom: var(--footer-padding-bottom);
+}
+
+.footer-brand p {
+  margin-top: var(--wf-space-sm);
+  color: var(--wf-muted);
+  margin-bottom: 0;
+}
+
+.footer-col h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--wf-muted);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--wf-border);
+  padding-block: var(--footer-bottom-padding-y);
+  color: var(--wf-muted);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Tablet Breakpoint (>= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root {
+    --container-padding-x: var(--wf-space-md);
+    --header-nav-gap: var(--wf-space-md);
+    --hero-gap: var(--wf-space-lg);
+    /* Removed --hero-title-size override so hero h1 matches mobile size on tablet */
+    --features-grid-gap: var(--wf-space-md);
+    --split-gap: var(--wf-space-lg);
+  }
+
+  .bp-mobile {
+    display: none;
+  }
+
+  .bp-tablet {
+    display: inline;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Show only the three-line nav toggle (no box) when navbar is shrinked on tablet/desktop */
+  .site-header.is-compact:not(.is-expanded) .menu-toggle {
+    display: flex;
+  }
+
+  .site-header.is-compact:not(.is-expanded) .primary-nav:not(.is-open) {
+    display: none;
+  }
+
+  .primary-nav {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--wf-space-md);
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+  }
+
+  .btn-group {
+    flex-direction: row;
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cta-form {
+    flex-direction: row;
+  }
+
+  .cta-form input {
+    flex: 1;
+  }
+
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   Desktop Breakpoint (>= 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  :root {
+    --section-padding-y: var(--wf-space-xl);
+    --hero-min-height: 50vh;
+    /* Removed --hero-title-size override so hero h1 matches mobile/tablet size on desktop */
+  }
+
+  .bp-tablet {
+    display: none;
+  }
+
+  .bp-desktop {
+    display: inline;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
