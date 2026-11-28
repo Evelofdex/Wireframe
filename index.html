@@ -248,46 +248,49 @@
   </main>
 
   <!-- ###### FOOTER / CONTACT ######## -->
-  <footer class="site-footer" id="contact">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="logo-box">LOGO</div>
-        <p>Short company tagline or mission statement.</p>
+  <!-- Dedicated wrapper clips and measures footer position while .site-footer slides up along the Y axis -->
+  <div class="footer-wrapper" id="footerWrapper">
+    <footer class="site-footer" id="contact">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="logo-box">LOGO</div>
+          <p>Short company tagline or mission statement.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <!-- Updated footer label from Features to Services to match the section -->
+            <li><a href="#features">Services</a></li>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="footer-col">
-        <h4>Product</h4>
-        <ul>
-          <!-- Updated footer label from Features to Services to match the section -->
-          <li><a href="#features">Services</a></li>
-          <li><a href="#overview">Overview</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-        </ul>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Brand Name. Wireframe template.</p>
       </div>
-
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Careers</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">Privacy</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Brand Name. Wireframe template.</p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- Externalized wireframe interaction script (deferred until DOM is parsed) -->
   <script src="script.js" defer></script>

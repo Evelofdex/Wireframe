@@ -215,3 +215,38 @@ if (ctaContactBtn) {
     }
   });
 }
+
+// ###### FOOTER / CONTACT ########
+// Slide the entire .site-footer up along the Y axis once >= 50% of #footerWrapper is visible
+const footerWrapper = document.getElementById("footerWrapper");
+const siteFooter = document.querySelector(".site-footer");
+if (footerWrapper && siteFooter) {
+  let footerTicking = false;
+
+  const updateFooterVisibility = () => {
+    footerTicking = false;
+    const rect = footerWrapper.getBoundingClientRect();
+    const visibleTop = Math.max(rect.top, 0);
+    const visibleBottom = Math.min(rect.bottom, window.innerHeight);
+    const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+    // Cap target height to viewport height so tall mobile footers can still reach 50%
+    const targetHeight = Math.min(rect.height, window.innerHeight);
+
+    if (targetHeight > 0 && visibleHeight >= targetHeight * 0.4) {
+      siteFooter.classList.add("is-visible");
+      window.removeEventListener("scroll", requestFooterCheck);
+      window.removeEventListener("resize", requestFooterCheck);
+    }
+  };
+
+  const requestFooterCheck = () => {
+    if (!footerTicking) {
+      footerTicking = true;
+      window.requestAnimationFrame(updateFooterVisibility);
+    }
+  };
+
+  window.addEventListener("scroll", requestFooterCheck, { passive: true });
+  window.addEventListener("resize", requestFooterCheck, { passive: true });
+  updateFooterVisibility();
+}
