@@ -525,6 +525,69 @@ a {
   padding: var(--features-card-padding);
 }
 
+/* Scroll-driven fade in/out and offset 3D card layout for Services & Product Showcases */
+.features .card-grid {
+  row-gap: calc(var(--features-grid-gap) + 1.25rem);
+}
+
+.features .wf-card {
+  /* Offset card down-right so the media placeholder overhangs the top-left corner */
+  margin-top: 1.5rem;
+  margin-left: 1rem;
+  /* Slimmer bottom padding to reduce overall outer box height */
+  padding-bottom: 1rem;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.features .wf-card .media-placeholder {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  /* Overhang top and left borders while stopping inside the card's right edge */
+  margin-top: calc(var(--features-card-padding) * -1 - 1.5rem);
+  margin-left: calc(var(--features-card-padding) * -1 - 1rem);
+  margin-right: 0.75rem;
+  /* Tighter gap below placeholder for a slimmer card height */
+  margin-bottom: 0.85rem;
+}
+
+.features .wf-card.is-visible {
+  opacity: 1;
+  /* Outer card nudges diagonally (10px, 10px) then settles back to (0, 0) for 3D depth */
+  animation: cardDiagonalSettle 0.55s ease;
+}
+
+.features .wf-card.is-visible .media-placeholder {
+  /* Inner media placeholder nudges opposite (-5px, -5px on screen) then settles back to (0, 0) */
+  animation: mediaDiagonalSettle 0.55s ease;
+}
+
+@keyframes cardDiagonalSettle {
+  0% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(10px, 10px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes mediaDiagonalSettle {
+  0% {
+    transform: translate(0, 0);
+  }
+  45% {
+    /* -15px relative to parent .wf-card (+10px) produces a net -5px, -5px screen movement */
+    transform: translate(-15px, -15px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 .wf-card h3 {
   font-size: 1.1rem;
   margin-bottom: 0.4rem;

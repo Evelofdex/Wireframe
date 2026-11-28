@@ -137,6 +137,32 @@ window.addEventListener("resize", () => {
 // Set initial active underline on load
 updateActiveNavLink();
 
+// ###### SERVICES AND PRODUCT SHOWCASES ########
+// Reveal each showcase card once when scrolled into view (no repeat on re-scroll)
+const showcaseCards = document.querySelectorAll("#features .wf-card");
+if (showcaseCards.length) {
+  if ("IntersectionObserver" in window) {
+    const showcaseObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            // Stop observing after first reveal so the animation never repeats
+            showcaseObserver.unobserve(entry.target);
+          }
+        });
+      },
+      // Offset bottom trigger by -15% of viewport height + 45% card visibility so cards appear after scrolling farther
+      { rootMargin: "0px 0px -15% 0px", threshold: 0.45 }
+    );
+
+    showcaseCards.forEach((card) => showcaseObserver.observe(card));
+  } else {
+    // Fallback for older browsers without IntersectionObserver
+    showcaseCards.forEach((card) => card.classList.add("is-visible"));
+  }
+}
+
 // ###### OVERVIEW / SPLIT CONTENT ########
 // Auto-scroll #overviewCarousel horizontally to each media slide every 3 seconds
 const overviewCarousel = document.getElementById("overviewCarousel");
