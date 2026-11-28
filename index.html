@@ -154,34 +154,29 @@
           <h3 class="pricing-subheading">Studio Products</h3>
           <ul class="product-pricing-list">
             <li class="product-pricing-item">
-              <div class="product-info">
+              <!-- Separate wrapper for title, price, and description so the Buy button is pushed to the bottom on mobile -->
+              <div class="product-details">
                 <h4>Studio Product One</h4>
+                <span class="price-tag">$49</span>
                 <p>One-time license for core studio assets and templates.</p>
               </div>
-              <div class="product-meta">
-                <span class="price-tag">$49</span>
-                <a href="#cta" class="btn btn-secondary">Buy Now</a>
-              </div>
+              <a href="#cta" class="btn btn-secondary">Buy Now</a>
             </li>
             <li class="product-pricing-item">
-              <div class="product-info">
+              <div class="product-details">
                 <h4>Studio Product Two</h4>
+                <span class="price-tag">$99</span>
                 <p>Extended design kit with source files and documentation.</p>
               </div>
-              <div class="product-meta">
-                <span class="price-tag">$99</span>
-                <a href="#cta" class="btn btn-secondary">Buy Now</a>
-              </div>
+              <a href="#cta" class="btn btn-secondary">Buy Now</a>
             </li>
             <li class="product-pricing-item">
-              <div class="product-info">
+              <div class="product-details">
                 <h4>Studio Product Three</h4>
+                <span class="price-tag">$179</span>
                 <p>Complete commercial bundle for teams and client work.</p>
               </div>
-              <div class="product-meta">
-                <span class="price-tag">$179</span>
-                <a href="#cta" class="btn btn-secondary">Buy Now</a>
-              </div>
+              <a href="#cta" class="btn btn-secondary">Buy Now</a>
             </li>
           </ul>
         </div>
@@ -191,41 +186,48 @@
           <h3 class="pricing-subheading">Subscription Tiers</h3>
           <div class="card-grid pricing-grid">
             <article class="wf-card pricing-card">
-              <span class="wf-tag">TIER 1</span>
-              <h3>Starter</h3>
-              <p class="tier-price">$19<span>/mo</span></p>
-              <p>For individuals getting started with studio releases.</p>
-              <ul class="wf-list">
-                <li>Access to base product library</li>
-                <li>Monthly asset updates</li>
-                <li>Personal project license</li>
-              </ul>
+              <!-- Dedicated wrapper for tier tag, title, price, description, and benefits so the button stays pushed to the bottom -->
+              <div class="tier-details">
+                <span class="wf-tag">TIER 1</span>
+                <h3>Starter</h3>
+                <p class="tier-price">$19<span>/mo</span></p>
+                <p>For individuals getting started with studio releases.</p>
+                <ul class="wf-list">
+                  <li>Access to base product library</li>
+                  <li>Monthly asset updates</li>
+                  <li>Personal project license</li>
+                </ul>
+              </div>
               <a href="#cta" class="btn btn-secondary">Choose Starter</a>
             </article>
 
             <article class="wf-card pricing-card is-featured">
-              <span class="wf-tag">TIER 2 &bull; POPULAR</span>
-              <h3>Pro Studio</h3>
-              <p class="tier-price">$49<span>/mo</span></p>
-              <p>For active creators needing full studio product access.</p>
-              <ul class="wf-list">
-                <li>Full product &amp; template catalog</li>
-                <li>Weekly drops &amp; source files</li>
-                <li>Commercial project license</li>
-              </ul>
+              <div class="tier-details">
+                <span class="wf-tag">TIER 2 &bull; POPULAR</span>
+                <h3>Pro Studio</h3>
+                <p class="tier-price">$49<span>/mo</span></p>
+                <p>For active creators needing full studio product access.</p>
+                <ul class="wf-list">
+                  <li>Full product &amp; template catalog</li>
+                  <li>Weekly drops &amp; source files</li>
+                  <li>Commercial project license</li>
+                </ul>
+              </div>
               <a href="#cta" class="btn btn-primary">Choose Pro</a>
             </article>
 
             <article class="wf-card pricing-card">
-              <span class="wf-tag">TIER 3</span>
-              <h3>Team</h3>
-              <p class="tier-price">$99<span>/mo</span></p>
-              <p>For studios and teams collaborating across projects.</p>
-              <ul class="wf-list">
-                <li>Everything in Pro Studio</li>
-                <li>Up to 10 team seats</li>
-                <li>Priority studio support</li>
-              </ul>
+              <div class="tier-details">
+                <span class="wf-tag">TIER 3</span>
+                <h3>Team</h3>
+                <p class="tier-price">$99<span>/mo</span></p>
+                <p>For studios and teams collaborating across projects.</p>
+                <ul class="wf-list">
+                  <li>Everything in Pro Studio</li>
+                  <li>Up to 10 team seats</li>
+                  <li>Priority studio support</li>
+                </ul>
+              </div>
               <a href="#cta" class="btn btn-secondary">Choose Team</a>
             </article>
           </div>

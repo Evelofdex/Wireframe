@@ -588,39 +588,62 @@ a {
   gap: var(--wf-space-xs);
 }
 
+/* Mobile layout: separate .product-details block at top + full-width Buy button pushed to bottom */
 .product-pricing-item {
   display: flex;
   flex-direction: column;
-  gap: var(--wf-space-sm);
+  justify-content: space-between;
+  gap: var(--wf-space-md);
+  min-height: 25rem;
   background: var(--wf-bg);
   border: 1.5px solid var(--wf-border);
   border-radius: var(--wf-radius);
-  padding: var(--wf-space-sm) var(--features-card-padding);
+  /* Preserved vertical padding so each product card feels taller */
+  padding: 2.75rem var(--features-card-padding);
 }
 
-.product-info h4 {
-  font-size: 1.05rem;
-  margin-bottom: 0.25rem;
+/* Groups title, price tag, and description into one top block */
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-xs);
 }
 
-.product-info p {
+.product-details h4 {
+  /* Preserved larger product title size */
+  font-size: 1.45rem;
+  margin-bottom: 0;
+}
+
+.price-tag {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product-details p {
   color: var(--wf-muted);
   margin-bottom: 0;
 }
 
-.product-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--wf-space-sm);
-}
-
-.price-tag {
-  font-size: 1.25rem;
-  font-weight: 700;
+/* Applied to both Studio Product cards and Subscription Tier cards across all breakpoints */
+.product-pricing-item > .btn,
+.pricing-card > .btn {
+  width: 80%;
+  /* Push Buy/Choose button to the bottom of the card and center it horizontally */
+  margin-top: auto;
+  align-self: center;
 }
 
 .pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--wf-space-md);
+}
+
+/* Groups tier tag, title, price, description, and benefits list into one top block */
+.tier-details {
   display: flex;
   flex-direction: column;
 }
@@ -650,7 +673,7 @@ a {
 
 .pricing-card .wf-list {
   margin-top: var(--wf-space-sm);
-  flex: 1;
+  margin-bottom: 0;
 }
 
 /* CTA Section */
@@ -787,12 +810,7 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Align product pricing rows horizontally on tablet and desktop */
-  .product-pricing-item {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
+  /* Removed horizontal row override for .product-pricing-item so 80% centered buttons apply on tablet/desktop too */
 
   .cta-form {
     flex-direction: row;
