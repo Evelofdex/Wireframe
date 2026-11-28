@@ -1,11 +1,13 @@
 // ==========================================================================
 // Mobile-First Wireframe Scripts
-// Handles mobile menu toggling and scroll-driven navbar compact/expand state.
+// Grouped by HTML section for quick scanning.
 // ==========================================================================
 
+// ###### HEADER / NAVIGATION ########
 const menuToggle = document.getElementById("menuToggle");
 const primaryNav = document.getElementById("primaryNav");
 const siteHeader = document.querySelector(".site-header");
+// References #features (Services & Product Showcases) as the scroll threshold to compact the navbar
 const featuresSection = document.getElementById("features");
 
 // Toggle mobile navigation drawer open/closed and sync ARIA state
@@ -73,19 +75,7 @@ if (siteHeader) {
 window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
 window.addEventListener("resize", requestHeaderUpdate, { passive: true });
 
-// Placeholder redirect behavior for the "Start a Project" contact button
-const ctaContactBtn = document.getElementById("ctaContactBtn");
-if (ctaContactBtn) {
-  ctaContactBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    // TODO: Replace empty string with the destination contact page or mailto URL (e.g. "contact.html" or "mailto:hello@studio.com")
-    const redirectUrl = "";
-    if (redirectUrl) {
-      window.location.href = redirectUrl;
-    }
-  });
-}
-
+// ###### OVERVIEW / SPLIT CONTENT ########
 // Auto-scroll #overviewCarousel horizontally to each media slide every 3 seconds
 const overviewCarousel = document.getElementById("overviewCarousel");
 const overviewPrevBtn = document.getElementById("overviewPrevBtn");
@@ -148,4 +138,18 @@ if (overviewCarousel) {
   overviewCarousel.addEventListener("focusout", startCarouselAutoScroll);
 
   startCarouselAutoScroll();
+}
+
+// ###### CTA / START A PROJECT ########
+// Placeholder redirect behavior for the "Start a Project" contact button
+const ctaContactBtn = document.getElementById("ctaContactBtn");
+if (ctaContactBtn) {
+  ctaContactBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    // TODO: Replace empty string with the destination contact page or mailto URL (e.g. "contact.html" or "mailto:hello@studio.com")
+    const redirectUrl = "";
+    if (redirectUrl) {
+      window.location.href = redirectUrl;
+    }
+  });
 }
