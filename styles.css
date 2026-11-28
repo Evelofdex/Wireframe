@@ -36,8 +36,8 @@
   --hero-min-height: 90vh;
   --hero-padding-y: var(--wf-space-xl);
   --hero-gap: var(--wf-space-md);
-  /* Kept constant across mobile, tablet, and desktop so hero h1 stays equally sized */
-  --hero-title-size: 2.85rem;
+  /* Fluidly scale hero h1 with clamp() so mobile isn't oversized relative to tablet/desktop */
+  --hero-title-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
   --hero-content-max-width: 720px;
   --hero-media-max-width: 760px;
   --hero-media-ratio: 4 / 3;
@@ -266,6 +266,12 @@ a {
   visibility: visible;
 }
 
+/* Hide centered title while the burger menu drawer is open so it doesn't float in the middle of the expanded nav, and restore it when closed */
+.site-header:has(.primary-nav.is-open) .nav-center-title {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .logo-box {
   display: inline-block;
   padding: 0.35rem 0.85rem;
@@ -467,6 +473,11 @@ a {
   margin-bottom: 0;
 }
 
+/* Space showcase media previews above card titles in Services & Product Showcases */
+.wf-card .media-placeholder {
+  margin-bottom: var(--wf-space-sm);
+}
+
 /* Split Section */
 .split-section {
   padding-block: var(--split-padding-y);
@@ -483,6 +494,67 @@ a {
   aspect-ratio: var(--split-media-ratio);
 }
 
+/* Wrapper anchors left/right carousel controls over the scrollable track */
+.media-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Horizontally scrollable snap carousel for the Secondary Section media area */
+.media-carousel {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  border-radius: var(--wf-radius);
+}
+
+.media-carousel .media-placeholder {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+/* Left/right borderless SVG arrow buttons for manual carousel navigation */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Reduced SVG arrow size by 30% while preserving clamp() scaling */
+.carousel-btn img {
+  width: clamp(1.9rem, 1.55rem + 1.1vw, 2.45rem);
+  height: clamp(1.9rem, 1.55rem + 1.1vw, 2.45rem);
+  display: block;
+  pointer-events: none;
+}
+
+.carousel-btn-prev {
+  left: var(--wf-space-xs);
+}
+
+.carousel-btn-next {
+  right: var(--wf-space-xs);
+}
+
 .wf-list {
   padding-left: 1.25rem;
   margin-bottom: var(--wf-space-md);
@@ -491,6 +563,94 @@ a {
 
 .wf-list li+li {
   margin-top: 0.35rem;
+}
+
+/* Pricing Section: Studio Product List & 3-Tier Subscriptions */
+.pricing-section {
+  background: var(--wf-surface);
+}
+
+.pricing-block + .pricing-block {
+  margin-top: var(--wf-space-lg);
+}
+
+.pricing-subheading {
+  font-size: 1.15rem;
+  margin-bottom: var(--wf-space-sm);
+}
+
+.product-pricing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-xs);
+}
+
+.product-pricing-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-sm);
+  background: var(--wf-bg);
+  border: 1.5px solid var(--wf-border);
+  border-radius: var(--wf-radius);
+  padding: var(--wf-space-sm) var(--features-card-padding);
+}
+
+.product-info h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.product-info p {
+  color: var(--wf-muted);
+  margin-bottom: 0;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wf-space-sm);
+}
+
+.price-tag {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card .wf-tag {
+  align-self: flex-start;
+}
+
+/* Highlight the middle/featured subscription tier with a stronger wireframe border */
+.pricing-card.is-featured {
+  border-color: var(--wf-border-strong);
+  border-width: 2px;
+}
+
+.tier-price {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--wf-text) !important;
+  margin-bottom: var(--wf-space-xs) !important;
+}
+
+.tier-price span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--wf-muted);
+}
+
+.pricing-card .wf-list {
+  margin-top: var(--wf-space-sm);
+  flex: 1;
 }
 
 /* CTA Section */
@@ -627,6 +787,13 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Align product pricing rows horizontally on tablet and desktop */
+  .product-pricing-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .cta-form {
     flex-direction: row;
   }
@@ -660,5 +827,21 @@ a {
 
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   Respects user OS/browser "reduce motion" setting by disabling transitions,
+   animations, and smooth scrolling.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

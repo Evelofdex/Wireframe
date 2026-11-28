@@ -72,3 +72,80 @@ if (siteHeader) {
 
 window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
 window.addEventListener("resize", requestHeaderUpdate, { passive: true });
+
+// Placeholder redirect behavior for the "Start a Project" contact button
+const ctaContactBtn = document.getElementById("ctaContactBtn");
+if (ctaContactBtn) {
+  ctaContactBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    // TODO: Replace empty string with the destination contact page or mailto URL (e.g. "contact.html" or "mailto:hello@studio.com")
+    const redirectUrl = "";
+    if (redirectUrl) {
+      window.location.href = redirectUrl;
+    }
+  });
+}
+
+// Auto-scroll #overviewCarousel horizontally to each media slide every 3 seconds
+const overviewCarousel = document.getElementById("overviewCarousel");
+const overviewPrevBtn = document.getElementById("overviewPrevBtn");
+const overviewNextBtn = document.getElementById("overviewNextBtn");
+if (overviewCarousel) {
+  const slides = overviewCarousel.querySelectorAll(".media-placeholder");
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let currentSlide = 0;
+  let carouselTimerId = null;
+
+  const syncCurrentSlide = () => {
+    if (overviewCarousel.clientWidth > 0) {
+      currentSlide = Math.round(overviewCarousel.scrollLeft / overviewCarousel.clientWidth);
+    }
+  };
+
+  const scrollToSlide = (index) => {
+    if (!slides.length) return;
+    currentSlide = (index + slides.length) % slides.length;
+    overviewCarousel.scrollTo({
+      left: currentSlide * overviewCarousel.clientWidth,
+      behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+    });
+  };
+
+  const startCarouselAutoScroll = () => {
+    if (slides.length <= 1) return;
+    window.clearInterval(carouselTimerId);
+    carouselTimerId = window.setInterval(() => {
+      syncCurrentSlide();
+      scrollToSlide(currentSlide + 1);
+    }, 3000);
+  };
+
+  const stopCarouselAutoScroll = () => {
+    window.clearInterval(carouselTimerId);
+    carouselTimerId = null;
+  };
+
+  // Manual prev/next button navigation; resets the 3s timer on click
+  const stepCarousel = (delta) => {
+    syncCurrentSlide();
+    scrollToSlide(currentSlide + delta);
+    startCarouselAutoScroll();
+  };
+
+  if (overviewPrevBtn) {
+    overviewPrevBtn.addEventListener("click", () => stepCarousel(-1));
+  }
+  if (overviewNextBtn) {
+    overviewNextBtn.addEventListener("click", () => stepCarousel(1));
+  }
+
+  // Pause auto-scroll while user interacts with the carousel, then resume
+  overviewCarousel.addEventListener("mouseenter", stopCarouselAutoScroll);
+  overviewCarousel.addEventListener("mouseleave", startCarouselAutoScroll);
+  overviewCarousel.addEventListener("touchstart", stopCarouselAutoScroll, { passive: true });
+  overviewCarousel.addEventListener("touchend", startCarouselAutoScroll, { passive: true });
+  overviewCarousel.addEventListener("focusin", stopCarouselAutoScroll);
+  overviewCarousel.addEventListener("focusout", startCarouselAutoScroll);
+
+  startCarouselAutoScroll();
+}

@@ -21,7 +21,7 @@
     <div class="container header-inner">
       <a href="#" class="logo-box" aria-label="Brand Logo">LOGO</a>
 
-      <!-- Center title shown only when navbar is shrinked -->
+      <!-- Center title shown only when navbar is shrinked (and hidden while mobile drawer is open) -->
       <span class="nav-center-title">Company Name</span>
 
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav"
@@ -33,7 +33,8 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#features">Features</a></li>
+          <!-- Updated nav label from Features to Services while keeping #features anchor for scroll-compact trigger -->
+          <li><a href="#features">Services</a></li>
           <li><a href="#overview">Overview</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -56,32 +57,38 @@
       </div>
     </section>
 
-    <!-- Features Grid -->
+    <!-- Services & Product Showcases Grid (kept id="features" for navbar compact-scroll trigger) -->
     <section class="section features" id="features">
       <div class="container">
         <div class="section-header">
-          <span class="wf-tag">FEATURES GRID (1 &rarr; 2 &rarr; 3 COL)</span>
-          <h2>Key Features</h2>
-          <p>Short intro describing what users can accomplish.</p>
+          <span class="wf-tag">SERVICES &amp; SHOWCASES (1 &rarr; 2 &rarr; 3 COL)</span>
+          <h2>Services &amp; Product Showcases</h2>
+          <p>Core studio services paired with featured product previews.</p>
         </div>
 
         <div class="card-grid">
           <article class="wf-card">
-            <div class="icon-placeholder">Icon</div>
-            <h3>Feature One</h3>
-            <p>Brief description of the first feature and its primary benefit to the user.</p>
+            <div class="media-placeholder ratio-16-9" role="img" aria-label="Product showcase one placeholder">
+              <span>Product Showcase 01</span>
+            </div>
+            <h3>Product Design &amp; UI Systems</h3>
+            <p>Custom design systems, component kits, and interactive prototypes built for scale.</p>
           </article>
 
           <article class="wf-card">
-            <div class="icon-placeholder">Icon</div>
-            <h3>Feature Two</h3>
-            <p>Brief description of the second feature and its primary benefit to the user.</p>
+            <div class="media-placeholder ratio-16-9" role="img" aria-label="Product showcase two placeholder">
+              <span>Product Showcase 02</span>
+            </div>
+            <h3>Digital Assets &amp; Templates</h3>
+            <p>Ready-to-ship studio products, templates, and source files for rapid delivery.</p>
           </article>
 
           <article class="wf-card">
-            <div class="icon-placeholder">Icon</div>
-            <h3>Feature Three</h3>
-            <p>Brief description of the third feature and its primary benefit to the user.</p>
+            <div class="media-placeholder ratio-16-9" role="img" aria-label="Product showcase three placeholder">
+              <span>Product Showcase 03</span>
+            </div>
+            <h3>Custom Studio Builds</h3>
+            <p>End-to-end web and product engineering tailored to your brand and workflow.</p>
           </article>
         </div>
       </div>
@@ -90,8 +97,29 @@
     <!-- Split Content Section -->
     <section class="section split-section" id="overview">
       <div class="container split-grid">
-        <div class="media-placeholder ratio-16-9" role="img" aria-label="Content preview placeholder">
-          <span>Media / Product Preview (16:9)</span>
+        <!-- Wrapper keeps prev/next buttons anchored while #overviewCarousel scrolls horizontally -->
+        <div class="media-carousel-wrapper">
+          <!-- Uses local SVG arrow icons from svg/navigation/ instead of hardcoded text glyphs -->
+          <button type="button" class="carousel-btn carousel-btn-prev" id="overviewPrevBtn" aria-label="Previous slide">
+            <img src="svg/navigation/left_black.svg" alt="" aria-hidden="true" />
+          </button>
+
+          <!-- Horizontally scrollable media carousel; auto-advances every 3s via script.js -->
+          <div class="media-carousel" id="overviewCarousel" role="region" aria-label="Product preview carousel" tabindex="0">
+            <div class="media-placeholder ratio-16-9" role="img" aria-label="Product preview 1 placeholder">
+              <span>Media / Product Preview 01 (16:9)</span>
+            </div>
+            <div class="media-placeholder ratio-16-9" role="img" aria-label="Product preview 2 placeholder">
+              <span>Media / Product Preview 02 (16:9)</span>
+            </div>
+            <div class="media-placeholder ratio-16-9" role="img" aria-label="Product preview 3 placeholder">
+              <span>Media / Product Preview 03 (16:9)</span>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-btn carousel-btn-next" id="overviewNextBtn" aria-label="Next slide">
+            <img src="svg/navigation/right_black.svg" alt="" aria-hidden="true" />
+          </button>
         </div>
 
         <div class="split-content">
@@ -111,17 +139,107 @@
       </div>
     </section>
 
-    <!-- Call to Action / Form -->
+    <!-- Pricing Section: Studio Products List & 3-Tier Subscriptions -->
+    <section class="section pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="wf-tag">PRICING &amp; PRODUCTS</span>
+          <h2>Studio Products &amp; Plans</h2>
+          <p>Individual studio products and recurring subscription tiers.</p>
+        </div>
+
+        <!-- List of individual studio products with pricing -->
+        <div class="pricing-block">
+          <h3 class="pricing-subheading">Studio Products</h3>
+          <ul class="product-pricing-list">
+            <li class="product-pricing-item">
+              <div class="product-info">
+                <h4>Studio Product One</h4>
+                <p>One-time license for core studio assets and templates.</p>
+              </div>
+              <div class="product-meta">
+                <span class="price-tag">$49</span>
+                <a href="#cta" class="btn btn-secondary">Buy Now</a>
+              </div>
+            </li>
+            <li class="product-pricing-item">
+              <div class="product-info">
+                <h4>Studio Product Two</h4>
+                <p>Extended design kit with source files and documentation.</p>
+              </div>
+              <div class="product-meta">
+                <span class="price-tag">$99</span>
+                <a href="#cta" class="btn btn-secondary">Buy Now</a>
+              </div>
+            </li>
+            <li class="product-pricing-item">
+              <div class="product-info">
+                <h4>Studio Product Three</h4>
+                <p>Complete commercial bundle for teams and client work.</p>
+              </div>
+              <div class="product-meta">
+                <span class="price-tag">$179</span>
+                <a href="#cta" class="btn btn-secondary">Buy Now</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Three-tier subscription plans (1 col mobile -> 2 col tablet -> 3 col desktop) -->
+        <div class="pricing-block">
+          <h3 class="pricing-subheading">Subscription Tiers</h3>
+          <div class="card-grid pricing-grid">
+            <article class="wf-card pricing-card">
+              <span class="wf-tag">TIER 1</span>
+              <h3>Starter</h3>
+              <p class="tier-price">$19<span>/mo</span></p>
+              <p>For individuals getting started with studio releases.</p>
+              <ul class="wf-list">
+                <li>Access to base product library</li>
+                <li>Monthly asset updates</li>
+                <li>Personal project license</li>
+              </ul>
+              <a href="#cta" class="btn btn-secondary">Choose Starter</a>
+            </article>
+
+            <article class="wf-card pricing-card is-featured">
+              <span class="wf-tag">TIER 2 &bull; POPULAR</span>
+              <h3>Pro Studio</h3>
+              <p class="tier-price">$49<span>/mo</span></p>
+              <p>For active creators needing full studio product access.</p>
+              <ul class="wf-list">
+                <li>Full product &amp; template catalog</li>
+                <li>Weekly drops &amp; source files</li>
+                <li>Commercial project license</li>
+              </ul>
+              <a href="#cta" class="btn btn-primary">Choose Pro</a>
+            </article>
+
+            <article class="wf-card pricing-card">
+              <span class="wf-tag">TIER 3</span>
+              <h3>Team</h3>
+              <p class="tier-price">$99<span>/mo</span></p>
+              <p>For studios and teams collaborating across projects.</p>
+              <ul class="wf-list">
+                <li>Everything in Pro Studio</li>
+                <li>Up to 10 team seats</li>
+                <li>Priority studio support</li>
+              </ul>
+              <a href="#cta" class="btn btn-secondary">Choose Team</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action / Start a Project -->
     <section class="section cta-section" id="cta">
       <div class="container cta-box">
-        <span class="wf-tag">CTA / SIGNUP</span>
-        <h2>Ready to Get Started?</h2>
-        <p>Enter your email below to receive updates or start a free trial.</p>
-        <form class="cta-form" action="#" method="post" onsubmit="return false;">
-          <label for="email" class="sr-only">Email address</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required />
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
+        <span class="wf-tag">CTA / CONTACT</span>
+        <h2>Start a Project</h2>
+        <p>Have a product idea or custom studio request? Reach out to our team.</p>
+        <!-- Placeholder contact link: replace href="#" or update #ctaContactBtn handler in script.js with your target URL -->
+        <a href="#" class="btn btn-primary" id="ctaContactBtn">Contact Us</a>
       </div>
     </section>
   </main>
@@ -137,7 +255,8 @@
       <div class="footer-col">
         <h4>Product</h4>
         <ul>
-          <li><a href="#features">Features</a></li>
+          <!-- Updated footer label from Features to Services to match the section -->
+          <li><a href="#features">Services</a></li>
           <li><a href="#overview">Overview</a></li>
           <li><a href="#pricing">Pricing</a></li>
         </ul>
